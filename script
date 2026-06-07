@@ -37,7 +37,6 @@ enemy_label.Visible = false
 local function setblock(state)
     if state == blocking then return end
     blocking = state
-    -- On utilise directement keypress/keyrelease (Matcha Input Functions)
     if state then keypress(F_KEY) else keyrelease(F_KEY) end
 end
 
@@ -153,7 +152,7 @@ end)
 while true do
     task.wait(0.01)
 
-    local c_now = iskeypressed(target_key) -- Matcha: iskeypressed
+    local c_now = iskeypressed(target_key)
     if c_now and not last_c then
         if target_player then
             target_player = nil
